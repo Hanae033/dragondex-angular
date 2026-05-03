@@ -1,13 +1,10 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { DragonDexPageComponent } from './features/dragon/dragon-dex-page/dragon-dex-page.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  imports: [DragonDexPageComponent],
+  template: `<app-dragon-dex-page></app-dragon-dex-page>`
 })
-export class AppComponent {
-  title = 'dragondex-angular';
-}
+export class AppComponent {}

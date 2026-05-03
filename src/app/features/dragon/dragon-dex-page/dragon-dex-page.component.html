@@ -1,0 +1,39 @@
+<div class="page-container">
+
+  <header class="page-header">
+    <h1>🐉 DragonDex</h1>
+    <p class="subtitle">Enciclopedia de dragones</p>
+  </header>
+
+  <div class="actions-bar">
+    <span class="total-badge">{{ dragons.length }} dragón(es)</span>
+    <button class="btn-primary" (click)="abrirModal()">➕ Añadir Dragón</button>
+  </div>
+
+  <div class="dragons-grid" *ngIf="dragons.length > 0; else sinDragones">
+    <app-dragon-item
+      *ngFor="let dragon of dragons"
+      [dragon]="dragon"
+      (eliminar)="eliminarDragon($event)">
+    </app-dragon-item>
+  </div>
+
+  <ng-template #sinDragones>
+    <div class="empty-state">
+      <p>No hay dragones registrados.</p>
+      <button class="btn-primary" (click)="abrirModal()">Añade el primero</button>
+    </div>
+  </ng-template>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" *ngIf="mostrarModal" (click)="cerrarModal()">
+    <div class="modal-window" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Nuevo Dragón</h2>
+        <button class="btn-close" (click)="cerrarModal()">✕</button>
+      </div>
+      <app-nuevo-dragon (cerrado)="cerrarModal()"></app-nuevo-dragon>
+    </div>
+  </div>
+
+</div>

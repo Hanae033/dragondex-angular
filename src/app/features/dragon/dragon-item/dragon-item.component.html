@@ -1,0 +1,21 @@
+<div class="dragon-card">
+  <div class="card-header">
+    <span class="tipo-badge">{{ dragon.tipo }}</span>
+  </div>
+  <h3 class="dragon-nombre">{{ dragon.nombre }}</h3>
+  <div class="dragon-stats">
+    <div class="stat">
+      <span class="stat-label">Poder</span>
+      <span class="stat-value">{{ dragon.poder }}</span>
+    </div>
+  </div>
+  <div class="poder-bar">
+    <div
+      class="poder-fill"
+      [style.width.%]="dragon.poder"
+    ></div>
+  </div>
+  <button class="btn-eliminar" (click)="onEliminar()">
+    🗑️ Eliminar
+  </button>
+</div>
